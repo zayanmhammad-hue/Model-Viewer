@@ -18,6 +18,12 @@ The Android build uses Discord Social SDK 1.11 and application ID `1580239797430
 
 Rich Presence is available only in the Android native build at this milestone. Web, iOS, and desktop browser builds do not publish presence. See [MOBILE.md](MOBILE.md) for SDK setup and build notes.
 
+## Releases and updates
+
+Versioned Android builds are published in [GitHub Releases](https://github.com/zayanmhammad-hue/Model-Viewer/releases). Each release includes its APK, bug fixes, new features, and known limitations. Older releases remain available so users can choose a specific version.
+
+The app checks the latest public GitHub Release when it opens. When a newer release exists, it shows the release summary and links to the APK download and full release notes. Android still asks the user to confirm installation after the APK is downloaded.
+
 ## Run locally
 
 Install Node.js and pnpm, then run:

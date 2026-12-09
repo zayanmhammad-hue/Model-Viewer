@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Activity, Box, Brush, ChevronDown, FileCode2, FolderOpen, Grid3X3, Home, Menu, MousePointer2, PanelRight, Settings, Sparkles, Upload, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Activity, Box, Brush, ChevronDown, Download, FileCode2, FolderOpen, Grid3X3, Home, Menu, MousePointer2, PanelRight, Settings, Sparkles, Upload, X } from 'lucide-react'
 import * as THREE from 'three'
 import { Explorer } from './components/Explorer'
 import { Inspector } from './components/Inspector'
@@ -8,6 +8,10 @@ import { createDemoScene, flattenScene, getStats, loadModelFile } from './lib/sc
 import './styles.css'
 
 type NavKey = 'home' | 'viewer' | 'studio' | 'geometry' | 'scripts' | 'stats' | 'performance' | 'settings'
+
+const CURRENT_VERSION = '0.2.0'
+const RELEASES_API = 'https://api.github.com/repos/zayanmhammad-hue/Model-Viewer/releases/latest'
+type ReleaseInfo = { version: string; name: string; notes: string; url: string; downloadUrl: string }
 
 const navItems: { key: NavKey; label: string; icon: typeof Home }[] = [
   { key: 'home', label: 'Home', icon: Home },
@@ -32,6 +36,7 @@ export default function App() {
   const [toast, setToast] = useState('')
   const [sceneVersion, setSceneVersion] = useState(0)
   const [cameraResetKey, setCameraResetKey] = useState(0)
+  const [update, setUpdate] = useState<ReleaseInfo | null>(null)
   const objects = useMemo(() => flattenScene(scene), [scene, selectedId, sceneVersion])
   const stats = useMemo(() => getStats(scene), [scene, selectedId, sceneVersion])
   const selected = useMemo(() => {
@@ -39,6 +44,21 @@ export default function App() {
     scene.traverse((object) => { if (object.userData.viewerId === selectedId) match = object })
     return match
   }, [scene, selectedId, sceneVersion])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((release) => {
+        if (!release?.tag_name) return
+        const version = String(release.tag_name).replace(/^v/, '')
+        if (version === CURRENT_VERSION) return
+        const apk = Array.isArray(release.assets) ? release.assets.find((asset: { name?: string }) => asset.name?.endsWith('.apk')) : null
+        setUpdate({ version, name: release.name || `Model Viewer ${version}`, notes: release.body || 'Bug fixes and improvements.', url: release.html_url, downloadUrl: apk?.browser_download_url || release.html_url })
+      })
+      .catch(() => undefined)
+    return () => controller.abort()
+  }, [])
 
   const notify = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 2800) }
 
@@ -85,9 +105,10 @@ export default function App() {
           {navItems.map(({ key, label, icon: Icon }) => <button key={key} className={`nav-item ${activeNav === key ? 'active' : ''}`} onClick={() => { setActiveNav(key); setMobileMenu(false) }}><Icon size={17} /><span>{label}</span>{key === 'viewer' && <span className="nav-active-indicator" />}</button>)}
           <div className="nav-divider" />
           <div className="nav-tip"><Brush size={15} /><div><strong>Local-first by design</strong><span>Your files stay on this device.</span></div></div>
-          <div className="nav-footer"><span className="version-dot" /> v0.1.0 · BUILD 001</div>
+          <div className="nav-footer"><span className="version-dot" /> v0.2.0 · BUILD 002</div>
         </aside>
         <main className="main-content">
+          {update && <UpdateBanner update={update} />}
           {activeNav === 'home' ? <HomeView onImport={handleImport} onOpen={() => setActiveNav('viewer')} /> : activeNav === 'viewer' || activeNav === 'studio' ? <>
             <div className="workspace-header"><div><span className="eyebrow">{activeNav === 'viewer' ? 'MODEL VIEWER' : 'STUDIO MODE'}</span><h1>{activeNav === 'viewer' ? 'Inspect your model.' : 'Work inside the scene.'}</h1></div><div className="workspace-tools"><button className={`toggle-button ${wireframe ? 'on' : ''}`} onClick={() => setWireframe((state) => !state)}><ScanIcon /> Wireframe</button><button className={`toggle-button ${showGrid ? 'on' : ''}`} onClick={() => setShowGrid((state) => !state)}><Grid3X3 size={14} /> Grid</button><label className="color-control">BG <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label></div></div>
             <div className="workspace-grid"><Explorer objects={objects} selectedId={selectedId} onSelect={setSelectedId} onToggleVisibility={toggleVisibility} /><Viewport scene={scene} selectedId={selectedId} wireframe={wireframe} showGrid={showGrid} background={background} resetKey={cameraResetKey} onSelect={setSelectedId} onReset={() => { setCameraResetKey((key) => key + 1); notify('Camera reset') }} /><Inspector selected={selected} stats={stats} source={source} /></div>
@@ -97,6 +118,11 @@ export default function App() {
       {toast && <div className="toast"><span className="live-dot" />{toast}</div>}
     </div>
   )
+}
+
+function UpdateBanner({ update }: { update: ReleaseInfo }) {
+  const summary = update.notes.split('\n').find(Boolean) || 'Bug fixes and improvements are ready.'
+  return <section className="update-banner" aria-label="Application update available"><div><span className="eyebrow">UPDATE AVAILABLE</span><strong>{update.name}</strong><p>{summary}</p></div><a className="update-action" href={update.downloadUrl} target="_blank" rel="noreferrer"><Download size={15} /> Download v{update.version}</a><a className="update-release-link" href={update.url} target="_blank" rel="noreferrer">Release notes</a></section>
 }
 
 function ScanIcon() { return <MousePointer2 size={14} /> }

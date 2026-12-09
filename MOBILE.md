@@ -27,6 +27,14 @@ cd android
 
 The generated APK includes the native SDK libraries for the supported Android ABIs. A real presence check requires an Android device with Discord installed and signed in; an emulator or this build environment cannot confirm how the activity renders on a Discord profile.
 
+## Versioned releases and in-app updates
+
+Android builds are published at [GitHub Releases](https://github.com/zayanmhammad-hue/Model-Viewer/releases). Each release keeps older APKs available and records its new features, fixes, and known limitations.
+
+When the app opens, it checks the latest public release. If a newer version is available, the app shows an update banner with a direct APK download and a release-notes link. Android requires the user to approve the APK installation; the app does not install packages silently.
+
+For a new release, update the package and Android version, rebuild the web bundle and APK, upload the APK to a new GitHub tag, and include a clear `New`, `Fixes`, and `Known limitations` note.
+
 ## Android APK
 
 Open the Android project in Android Studio:
