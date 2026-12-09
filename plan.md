@@ -4,6 +4,8 @@
 
 Model Viewer will be delivered as a web/PWA-first application so the same core supports desktop browsers, Windows packaging later, Android, iOS, and touch devices without maintaining separate rendering engines. The first milestone focuses on a real, working inspection workspace rather than a static mockup: a Three.js viewport, local GLB/GLTF importing, scene hierarchy, selection, properties, statistics, camera controls, wireframe/grid/background controls, responsive navigation, and the supplied logo as the brand source.
 
+The native mobile path uses Capacitor 8 with the same `dist` output. Android and iOS projects are checked into the repository so Android Studio and Xcode can build signed device artifacts without forking the viewer code. The current Linux workspace can generate and synchronize both projects; Android SDK tooling is required for APK compilation, and iOS signing/building requires macOS/Xcode.
+
 Roblox RBXM/RBXMX parsing, script inspection, editing tools, desktop tray behavior, Discord Rich Presence, and native packaging are intentionally staged after the core viewer. Unsupported formats will be reported honestly in the UI and documentation.
 
 ## Architecture

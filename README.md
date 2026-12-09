@@ -8,6 +8,8 @@ Model Viewer is a privacy-first 3D development workspace for inspecting, navigat
 
 The first working milestone includes a real Three.js viewport, orbit/pan/zoom navigation, grid and axis display, solid/wireframe display, background controls, local GLB and GLTF importing, a searchable scene hierarchy, object visibility toggles, selected-object properties, model statistics, responsive mobile drawers, and the supplied Model Viewer branding.
 
+The repository now includes Capacitor Android and iOS projects under `android/` and `ios/`. Follow [MOBILE.md](MOBILE.md) to synchronize the web build, open Android Studio or Xcode, and create platform-signed artifacts. The browser build remains the shared source of truth.
+
 RBXM/RBXMX parsing, geometry-level inspection, editing tools, undo/redo, Roblox script inspection, desktop tray behavior, and Discord Rich Presence are planned milestones. The interface reports those limitations rather than claiming unsupported features.
 
 ## Run locally

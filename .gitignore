@@ -7,3 +7,15 @@ vite.config.js
 .env.*
 !.env.example
 .DS_Store
+
+# Native build outputs and local signing state
+android/.gradle/
+android/build/
+android/app/build/
+ios/App/Pods/
+ios/App/DerivedData/
+ios/App/App.xcworkspace/xcuserdata/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+ios/App/App/public/
+ios/App/App/capacitor.config.json

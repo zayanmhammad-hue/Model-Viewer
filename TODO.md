@@ -11,6 +11,9 @@
 - [x] Display object, mesh, vertex, triangle, material, texture, attachment, dimension, and estimated-complexity statistics where the imported data makes them available.
 - [x] Provide touch-friendly viewport navigation and responsive drawer behavior for mobile browsers.
 - [x] Document that imported files are processed locally and that no cookies, passwords, authentication tokens, hidden tracking, or undisclosed data collection are used.
+- [x] Add Capacitor Android and iOS projects that reuse the browser build, use the supplied logo for native assets, and include mobile build instructions.
+- [ ] Produce a signed Android APK/AAB with an Android SDK and owner-controlled signing key.
+- [ ] Build and sign the iOS app on macOS/Xcode with the owner's Apple Developer account.
 
 ## Later milestones
 
