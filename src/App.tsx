@@ -88,10 +88,10 @@ export default function App() {
           <div className="nav-footer"><span className="version-dot" /> v0.1.0 · BUILD 001</div>
         </aside>
         <main className="main-content">
-          {activeNav === 'home' ? <HomeView onImport={handleImport} onOpen={() => setActiveNav('viewer')} /> : <>
-            <div className="workspace-header"><div><span className="eyebrow">{activeNav === 'viewer' ? 'MODEL VIEWER' : navItems.find((item) => item.key === activeNav)?.label.toUpperCase()}</span><h1>{activeNav === 'viewer' ? 'Inspect your model.' : navItems.find((item) => item.key === activeNav)?.label}</h1></div><div className="workspace-tools"><button className={`toggle-button ${wireframe ? 'on' : ''}`} onClick={() => setWireframe((state) => !state)}><ScanIcon /> Wireframe</button><button className={`toggle-button ${showGrid ? 'on' : ''}`} onClick={() => setShowGrid((state) => !state)}><Grid3X3 size={14} /> Grid</button><label className="color-control">BG <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label></div></div>
+          {activeNav === 'home' ? <HomeView onImport={handleImport} onOpen={() => setActiveNav('viewer')} /> : activeNav === 'viewer' || activeNav === 'studio' ? <>
+            <div className="workspace-header"><div><span className="eyebrow">{activeNav === 'viewer' ? 'MODEL VIEWER' : 'STUDIO MODE'}</span><h1>{activeNav === 'viewer' ? 'Inspect your model.' : 'Work inside the scene.'}</h1></div><div className="workspace-tools"><button className={`toggle-button ${wireframe ? 'on' : ''}`} onClick={() => setWireframe((state) => !state)}><ScanIcon /> Wireframe</button><button className={`toggle-button ${showGrid ? 'on' : ''}`} onClick={() => setShowGrid((state) => !state)}><Grid3X3 size={14} /> Grid</button><label className="color-control">BG <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} /></label></div></div>
             <div className="workspace-grid"><Explorer objects={objects} selectedId={selectedId} onSelect={setSelectedId} onToggleVisibility={toggleVisibility} /><Viewport scene={scene} selectedId={selectedId} wireframe={wireframe} showGrid={showGrid} background={background} resetKey={cameraResetKey} onSelect={setSelectedId} onReset={() => { setCameraResetKey((key) => key + 1); notify('Camera reset') }} /><Inspector selected={selected} stats={stats} source={source} /></div>
-          </>}
+          </> : <FeatureNotice kind={activeNav} onOpenViewer={() => setActiveNav('viewer')} />}
         </main>
       </div>
       {toast && <div className="toast"><span className="live-dot" />{toast}</div>}
@@ -100,6 +100,19 @@ export default function App() {
 }
 
 function ScanIcon() { return <MousePointer2 size={14} /> }
+
+const capabilityNotes: Record<Exclude<NavKey, 'home' | 'viewer' | 'studio'>, { label: string; title: string; body: string; next: string }> = {
+  geometry: { label: 'GEOMETRY INSPECTOR', title: 'Geometry inspection is next.', body: 'The current viewer already reports mesh, vertex, triangle, material, texture, dimension, and complexity totals. Vertex, edge, face, normal, and UV drill-down is planned for the next inspection milestone.', next: 'Planned: topology drill-down' },
+  scripts: { label: 'SCRIPT VIEWER', title: 'Scripts stay read-only until parsing lands.', body: 'Imported scripts are never executed. Roblox RBXM/RBXMX parsing and safe Lua/Luau inspection will be added as a dedicated milestone with explicit support boundaries.', next: 'Planned: Roblox parser + Luau viewer' },
+  stats: { label: 'MODEL STATISTICS', title: 'Live statistics are already in the inspector.', body: 'Select objects in the Model Viewer workspace to see the current scene totals, dimensions, materials, textures, attachments, and estimated complexity.', next: 'Available now: live scene health' },
+  performance: { label: 'PERFORMANCE ANALYZER', title: 'Performance analysis is being staged.', body: 'The viewer currently surfaces estimated complexity from object and triangle counts. High-poly, large-texture, and bottleneck recommendations are planned next.', next: 'Planned: optimization recommendations' },
+  settings: { label: 'SETTINGS', title: 'Settings will follow the workspace foundation.', body: 'This milestone keeps the app local-first and privacy-focused by default. Persistent preferences, shortcuts, themes, and optional integrations will be added here.', next: 'Planned: preferences + integrations' },
+}
+
+function FeatureNotice({ kind, onOpenViewer }: { kind: Exclude<NavKey, 'home' | 'viewer' | 'studio'>; onOpenViewer: () => void }) {
+  const note = capabilityNotes[kind]
+  return <div className="feature-notice"><span className="eyebrow">{note.label}</span><h1>{note.title}</h1><p>{note.body}</p><div className="feature-notice-footer"><span><span className="live-dot" /> {note.next}</span><button className="secondary-cta" onClick={onOpenViewer}><Box size={16} /> Open viewer workspace</button></div></div>
+}
 
 function HomeView({ onImport, onOpen }: { onImport: (file?: File) => void; onOpen: () => void }) {
   return <div className="home-view"><div className="home-hero"><div className="hero-copy"><span className="eyebrow">MODEL VIEWER / 001</span><h1>Understand every<br /><em>surface, mesh, and axis.</em></h1><p>A serious 3D inspection workspace for developers. Open a model, trace its structure, and keep every asset local to your browser.</p><div className="hero-actions"><label className="primary-cta"><Upload size={17} /> Drop a model to begin<input type="file" accept=".glb,.gltf,.rbxm,.rbxmx" onChange={(event) => { onImport(event.target.files?.[0]); event.currentTarget.value = '' }} /></label><button className="secondary-cta" onClick={onOpen}><FolderOpen size={16} /> Open demo scene</button></div><div className="format-note"><span>SUPPORTED NOW</span><strong>GLB</strong><strong>GLTF</strong><span className="muted">RBXM / RBXMX in development</span></div></div><div className="hero-orbit"><div className="orbit-ring orbit-ring-one" /><div className="orbit-ring orbit-ring-two" /><div className="hero-cube"><span /><span /><span /></div><div className="axis axis-x">X</div><div className="axis axis-y">Y</div><div className="axis axis-z">Z</div></div></div><div className="home-bottom"><div><span className="eyebrow">CORE WORKSPACE</span><h2>Built for inspection, not just viewing.</h2></div><div className="home-metrics"><div><strong>01</strong><span>Local-first importing</span></div><div><strong>02</strong><span>Scene graph visibility</span></div><div><strong>03</strong><span>Responsive by default</span></div></div></div></div>

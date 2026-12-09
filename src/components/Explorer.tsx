@@ -12,7 +12,17 @@ type Props = {
 export function Explorer({ objects, selectedId, onSelect, onToggleVisibility }: Props) {
   const [query, setQuery] = useState('')
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-  const visibleObjects = useMemo(() => objects.filter((item) => item.name.toLowerCase().includes(query.toLowerCase())), [objects, query])
+  const visibleObjects = useMemo(() => {
+    const filtered = objects.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()))
+    const rendered: SceneObject[] = []
+    const collapsedAncestors: boolean[] = []
+    filtered.forEach((item) => {
+      collapsedAncestors.length = item.depth
+      if (!collapsedAncestors.some(Boolean)) rendered.push(item)
+      collapsedAncestors[item.depth] = Boolean(collapsed[item.id])
+    })
+    return rendered
+  }, [objects, query, collapsed])
 
   return (
     <aside className="panel explorer-panel">

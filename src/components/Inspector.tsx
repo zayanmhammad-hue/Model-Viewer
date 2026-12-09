@@ -1,4 +1,4 @@
-import { Activity, Box, Cpu, Layers3, Ruler, Scan, SlidersHorizontal } from 'lucide-react'
+import { Activity, Box, Cpu, Layers3, Paperclip, Ruler, Scan, SlidersHorizontal } from 'lucide-react'
 import * as THREE from 'three'
 import { formatDimension, formatNumber, type SceneStats } from '../lib/scene'
 
@@ -25,6 +25,8 @@ export function Inspector({ selected, stats, source }: Props) {
           <Stat icon={<Scan size={14} />} label="Triangles" value={formatNumber(stats.triangles)} />
           <Stat icon={<Cpu size={14} />} label="Vertices" value={formatNumber(stats.vertices)} />
           <Stat icon={<SlidersHorizontal size={14} />} label="Materials" value={formatNumber(stats.materials)} />
+          <Stat icon={<Layers3 size={14} />} label="Textures" value={formatNumber(stats.textures)} />
+          <Stat icon={<Paperclip size={14} />} label="Attachments" value={formatNumber(stats.attachments)} />
           <Stat icon={<Ruler size={14} />} label="Dimensions" value={stats.dimensions.map(formatDimension).join(' × ')} wide />
         </div>
         <div className="complexity-row"><span>Estimated complexity</span><strong className={`complexity-${stats.complexity.toLowerCase()}`}>{stats.complexity}</strong></div>
