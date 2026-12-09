@@ -22,5 +22,5 @@
 - [ ] Add legitimate RBXM and RBXMX parsing with explicit unsupported-feature reporting.
 - [ ] Add read-only Roblox Lua/Luau script inspection with syntax highlighting and safe local editing.
 - [ ] Add performance analysis and optimization suggestions for high-poly meshes, large textures, object count, and rendering bottlenecks.
-- [ ] Add optional Discord Rich Presence through official supported integration methods where the platform allows it.
+- [x] Add optional Discord Rich Presence through the official Discord Social SDK on Android, with web, iOS, and desktop browser limitations documented.
 - [ ] Add desktop packaging, minimize-to-tray where supported, mobile state restoration, production builds, and broader automated test coverage.

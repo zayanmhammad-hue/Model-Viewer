@@ -10,7 +10,13 @@ The first working milestone includes a real Three.js viewport, orbit/pan/zoom na
 
 The repository now includes Capacitor Android and iOS projects under `android/` and `ios/`. Follow [MOBILE.md](MOBILE.md) to synchronize the web build, open Android Studio or Xcode, and create platform-signed artifacts. The browser build remains the shared source of truth.
 
-RBXM/RBXMX parsing, geometry-level inspection, editing tools, undo/redo, Roblox script inspection, desktop tray behavior, and Discord Rich Presence are planned milestones. The interface reports those limitations rather than claiming unsupported features.
+RBXM/RBXMX parsing, geometry-level inspection, editing tools, undo/redo, Roblox script inspection, and desktop tray behavior remain planned milestones. Android now includes optional Discord Rich Presence through the official Discord Social SDK. The browser, iOS, and desktop paths report that Rich Presence is unavailable rather than claiming unsupported support.
+
+## Discord Rich Presence on Android
+
+The Android build uses Discord Social SDK 1.11 and application ID `1580239797430259915` to publish `Inspecting 3D models` for Model Viewer. Discord must be installed and signed in on the Android device. The app does not require a Discord login flow for this direct presence path.
+
+Rich Presence is available only in the Android native build at this milestone. Web, iOS, and desktop browser builds do not publish presence. See [MOBILE.md](MOBILE.md) for SDK setup and build notes.
 
 ## Run locally
 

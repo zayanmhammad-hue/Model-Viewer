@@ -11,6 +11,22 @@ pnpm run mobile:build
 
 `mobile:build` creates the production web bundle and synchronizes it into the native projects. The generated projects are `android/` and `ios/App/`. The synchronized WebView bundle is generated output and is intentionally ignored by Git; run this command again after source changes.
 
+## Android Discord Rich Presence
+
+The Android project includes a native bridge for the official Discord Social SDK. It publishes `Inspecting 3D models` with application ID `1580239797430259915` when the Discord Android app is installed and the user is signed in. The browser, iOS, and desktop browser builds do not publish Rich Presence.
+
+The SDK archive is distributed separately by Discord and is not committed to this public repository. To build the Android integration locally, obtain the authorized `DiscordSocialSdk-1.11.24259.zip`, extract `discord_social_sdk/lib/release/discord_partner_sdk.aar`, and place it at `android/app/libs/discord_partner_sdk.aar`. The Android build also requires NDK `27.2.12479018` and CMake `3.22.1`.
+
+After placing the AAR, build with:
+
+```bash
+pnpm run mobile:build
+cd android
+./gradlew assembleDebug
+```
+
+The generated APK includes the native SDK libraries for the supported Android ABIs. A real presence check requires an Android device with Discord installed and signed in; an emulator or this build environment cannot confirm how the activity renders on a Discord profile.
+
 ## Android APK
 
 Open the Android project in Android Studio:
